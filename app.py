@@ -89,4 +89,4 @@ if st.button("Predict"):
 
     # Display the result.
     st.subheader("Predicted Price:")
-    st.success(f"The estimated price for this cellphone is: **${prediction[0]:,.2f}**")
+    st.success(f"The estimated price for this cellphone is: **${prediction[0][0]:,.2f}**")
