@@ -17,7 +17,7 @@ st.title("Cellphone Price Prediction")
 st.write("Please Enter the Following Details to Predict Cellphone Price:")
 
 # Create input fields for user to enter data.
-Sale = st.number_input("Sale Price (in USD)", min_value = 0.0, step = 1.0)
+Sale = st.number_input("Sale", min_value = 0.0, step = 1.0)
 Weight = st.number_input("Weight (in grams)", min_value = 0.0, step = 1.0)
 Resolution = st.number_input("Resolution (in pixels)", min_value = 0.0, step = 1.0)
 PPI = st.number_input("Pixels Per Inch (PPI)", min_value = 0.0, step = 1.0)
