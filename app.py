@@ -101,4 +101,5 @@ if st.button("Predict"):
         st.error("The model returned an invalid prediction. Please review the inputs and model artifacts.")
     else:
         st.subheader("Predicted Price:")
-        st.success(f"The estimated price for this cellphone is: **${prediction[0]:,.2f}**")
+        st.success(f"Estimated price (dataset units): **{prediction[0]:,.2f}**")
+        st.caption("The dataset currency/unit is not specified in the available project files; interpret this value in the original dataset units.")
