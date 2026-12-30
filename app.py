@@ -2,15 +2,25 @@ import streamlit as st
 import joblib
 import numpy as np 
 import pandas as pd
+from pathlib import Path
 
-# Load the trained model. 
-model = joblib.load("Cellphone_Price_Prediction.pkl")
+st.set_page_config(page_title="Cellphone Price Prediction", page_icon="📱", layout="centered")
+APP_DIR = Path(__file__).resolve().parent
 
-# Load the scaler. 
-scaler = joblib.load("Scaler.pkl")
+@st.cache_resource
+def load_artifacts():
+    names = ["Cellphone_Price_Prediction.pkl", "Scaler.pkl", "Model_Columns.pkl"]
+    missing = [name for name in names if not (APP_DIR / name).is_file()]
+    if missing:
+        raise FileNotFoundError("Missing model artifact(s): " + ", ".join(missing))
+    return joblib.load(APP_DIR / names[0]), joblib.load(APP_DIR / names[1]), list(joblib.load(APP_DIR / names[2]))
 
-# Load the list of model columns. 
-model_columns = joblib.load("Model_Columns.pkl") 
+try:
+    model, scaler, model_columns = load_artifacts()
+except Exception as exc:
+    st.error("The cellphone model artifacts could not be loaded.")
+    st.exception(exc)
+    st.stop()
 
 st.title("Cellphone Price Prediction")
 
