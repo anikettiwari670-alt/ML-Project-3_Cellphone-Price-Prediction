@@ -85,8 +85,10 @@ if st.button("Predict"):
     df_scaled = scaler.transform(df_final)
 
     # Prediction.
-    prediction = model.predict(df_scaled)
+    prediction = np.asarray(model.predict(df_scaled)).reshape(-1)
 
-    # Display the result.
-    st.subheader("Predicted Price:")
-    st.success(f"The estimated price for this cellphone is: **${prediction[0][0]:,.2f}**")
+    if prediction.size == 0 or not np.isfinite(prediction[0]):
+        st.error("The model returned an invalid prediction. Please review the inputs and model artifacts.")
+    else:
+        st.subheader("Predicted Price:")
+        st.success(f"The estimated price for this cellphone is: **${prediction[0]:,.2f}**")
