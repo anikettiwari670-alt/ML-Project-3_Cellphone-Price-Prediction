@@ -9,7 +9,7 @@ Cellphone prices are influenced by several hardware characteristics, including m
 - **Problem type:** Supervised machine learning — regression
 - **Interface:** Streamlit
 - **Prediction target:** Cellphone price
-- **Displayed currency:** US dollars (as formatted in the current application)
+- **Displayed units:** Original target units; the source dataset currency has not been verified
 
 ## Input Features
 
